@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Louis Golf Academy",
+    "slug": "golf-louis",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.louisgolf.foundations"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0E4D2F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.louisgolf.foundations"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Louis Golf Academy"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-web-browser"
+    ],
+    "scheme": "golflouis"
+  }
+}
