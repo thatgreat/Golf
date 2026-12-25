@@ -30,6 +30,9 @@
       "expo-image",
       "expo-web-browser"
     ],
+    "experiments": {
+      "baseUrl": "/Golf"
+    },
     "scheme": "golflouis"
   }
 }

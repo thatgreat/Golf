@@ -5,8 +5,12 @@ import { colors } from '../../lib/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 const icon =
-  (name: IconName) =>
-  ({ color, size }: { color: unknown; size: number }) => <Ionicons name={name} color={color as string} size={size} />;
+  (name: IconName) => {
+    function TabIcon({ color, size }: { color: unknown; size: number }) {
+      return <Ionicons name={name} color={color as string} size={size} />;
+    }
+    return TabIcon;
+  };
 
 export default function TabsLayout() {
   return (

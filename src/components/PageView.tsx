@@ -1,4 +1,4 @@
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 import type { Block, Page } from '../content';
 import { images } from '../content/images';
 import { colors, radius } from '../lib/theme';
