@@ -45,6 +45,9 @@ jobs:
           NEWS_LIVE_URL: https://thatgreat.github.io/Golf/data/news.json
       - name: Build Expo web app
         run: npm run build:web
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

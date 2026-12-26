@@ -10,7 +10,7 @@ App viết bằng Expo (React Native), một mã nguồn chạy cả Android và
 - **Tiến độ**: phần trăm bài đã học, số bài kiểm tra đạt, số KPI đạt, số video đã xem; ghi chú "Kết quả / Lỗi cần ôn" từng buổi.
 - **Tra cứu** (trong Học tập): lộ trình, bảng setup theo nhóm gậy, đánh giá cuối khóa, nhật ký, từ điển Anh–Việt, nguồn tham khảo.
 
-Toàn bộ dữ liệu học viên lưu trên máy của họ, chưa có tài khoản hay máy chủ. Quản lý lớp, giao bài và nhận xét video swing thuộc giai đoạn 2.
+Tài khoản và tiến độ lưu ở Supabase sau khi cấu hình theo mục 8; chưa cấu hình thì dữ liệu chỉ nằm trên máy học viên. Quản lý lớp, giao bài và nhận xét video swing thuộc giai đoạn 2.
 
 Câu hỏi kiểm tra nằm trong `src/content/quizzes.ts`, soạn theo nội dung V4; anh có thể sửa câu chữ, đáp án (`answer` đếm từ 0) và lời giải thích ở đó.
 
@@ -43,7 +43,7 @@ Mã định danh app đang đặt là `com.louisgolf.foundations` trong `app.jso
 ## 4. Hồ sơ trên kho cần chuẩn bị
 - Tên app, mô tả ngắn và dài (tiếng Việt), từ khóa.
 - Ảnh chụp màn hình (thư mục `screenshots/` có sẵn bản xem trước), icon 1024×1024 (`assets/icon.png`, có thể thay bằng logo riêng).
-- **Chính sách quyền riêng tư** (bắt buộc cả 2 kho, phải là một đường link). App không thu thập dữ liệu cá nhân, tiến độ và ghi chú chỉ lưu trên máy người dùng. Có thể đăng một trang ngắn nói đúng điều này.
+- **Chính sách quyền riêng tư** (bắt buộc cả 2 kho, phải là một đường link). Khi bật đăng nhập, app lưu tên tài khoản, tên và email lấy từ Google hoặc Apple, tiến độ học và ghi chú trên Supabase. Trang chính sách và phần khai báo dữ liệu trên hai kho phải nói đúng điều này, kèm cách xóa: Trang chủ > Tài khoản > Xóa tài khoản. Google Play còn yêu cầu một đường link web để xin xóa tài khoản.
 - Phân loại nội dung: giáo dục / thể thao, mọi lứa tuổi.
 
 ## 5. Cập nhật nội dung giáo trình
@@ -70,8 +70,31 @@ Script dựa trên kiểu đoạn văn của file Word (Kicker "BUỔI NN / … 
 - Có thêm thư viện native nên phải **build bản cài mới**, `eas update` không đủ. Kiểm tra tin nền trên iPhone cần máy thật, không chạy trên trình giả lập.
 - Quy tắc chọn tin và giờ nhắc: `src/lib/alertRules.ts`, kiểm tra bằng `npm run test:alerts`.
 
+## 8. Đăng nhập (Supabase)
+Khi chưa làm mục này, app mở tự do như cũ. Làm xong thì mọi người **phải đăng nhập mới dùng được app**.
+
+1. Tạo dự án tại https://supabase.com, chọn khu vực Singapore.
+2. **SQL Editor**: dán toàn bộ `supabase/schema.sql`, bấm Run.
+3. **Authentication > Sign In / Providers > Email**: bật Email, **tắt Confirm email**. Nếu để bật thì không ai tạo được tài khoản, vì tên tài khoản không có hộp thư thật.
+4. **Authentication > URL Configuration**: Site URL là `https://thatgreat.github.io/Golf/`. Thêm vào Redirect URLs: `https://thatgreat.github.io/Golf/` và `golflouis://**`.
+5. **Google**: tại https://console.cloud.google.com tạo OAuth client loại *Web application*, điền Authorized redirect URI là `https://<mã dự án>.supabase.co/auth/v1/callback`. Dán Client ID và Client Secret vào Providers > Google. Chỉ dán Secret vào Supabase, không đưa vào mã nguồn.
+6. **Apple** (chỉ iPhone, cần Apple Developer): bật Providers > Apple, điền Client IDs là `com.louisgolf.foundations`.
+7. Lấy **Project URL** và **Publishable key** trong Project Settings > API Keys. Hai giá trị này công khai được. Không dùng Secret key.
+   - Web: GitHub > Settings > Secrets and variables > Actions > **Variables**, tạo `EXPO_PUBLIC_SUPABASE_URL` và `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, rồi chạy lại workflow.
+   - Bản cài điện thoại: tạo hai biến cùng tên trên Expo bằng `npx eas-cli@latest env:create`, cho cả `preview` và `production`, rồi build bản mới.
+
+**Đặt lại mật khẩu cho học viên quên**: chạy trong SQL Editor, sau đó nhắc học viên đổi lại ở màn hình Tài khoản.
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('MatKhauTam123', extensions.gen_salt('bf'))
+where email = 'ten.tai.khoan@golf-louis.invalid';
+```
+Hãy xác minh đúng người trước khi đặt lại. Địa chỉ đuôi `.invalid` là địa chỉ nội bộ, không nhận được thư.
+
+Kiểm tra quy tắc tài khoản và gộp tiến độ: `npm run test:auth`.
+
 ## Cấu trúc mã
 - `src/app/` các màn hình (Expo Router): `(tabs)/index` Trang chủ, `(tabs)/learn` Học tập, `tournaments` lịch giải, `reference` Tra cứu, `(tabs)/progress` Tiến độ, `lesson/[id]` đọc bài, `ref/[key]` trang phụ lục.
 - `src/components/PageView.tsx` hiển thị đoạn văn, hình, bảng, khung ghi chú.
-- `src/lib/progress.tsx` lưu tiến độ và ghi chú (AsyncStorage).
+- `src/lib/progress.tsx` lưu tiến độ và ghi chú trên máy, đồng bộ với tài khoản. `src/lib/auth.tsx` đăng nhập, `supabase/schema.sql` bảng và phân quyền.
 - `src/content/` nội dung giáo trình đã chuyển sang JSON.

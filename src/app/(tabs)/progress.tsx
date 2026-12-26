@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ProgressBar } from '../../components/ProgressBar';
 import { lessons, niceTitle, pageKey, pageLabel, videos } from '../../content';
 import { PASS_SCORE } from '../../content/quizzes';
+import { confirmDestructive } from '../../lib/confirm';
 import { useProgress } from '../../lib/progress';
 import { colors, radius } from '../../lib/theme';
 
@@ -13,16 +14,7 @@ export default function ProgressScreen() {
   const seen = videos.filter((v) => watched[v.url]).length;
   const completedLessons = lessons.filter((l) => l.pages.every((_, i) => done[pageKey(l.id, i)])).length;
 
-  const confirmReset = () => {
-    if (Platform.OS === 'web') {
-      if (globalThis.confirm?.('Xóa toàn bộ tiến độ và ghi chú?')) reset();
-      return;
-    }
-    Alert.alert('Xóa tiến độ', 'Xóa toàn bộ tiến độ và ghi chú?', [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Xóa', style: 'destructive', onPress: reset },
-    ]);
-  };
+  const confirmReset = () => confirmDestructive('Xóa tiến độ', 'Xóa toàn bộ tiến độ và ghi chú?', 'Xóa', reset);
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
