@@ -28,7 +28,9 @@
     "plugins": [
       "expo-router",
       "expo-image",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-background-task",
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#0E4D2F", "enableRemoteNotifications": false }]
     ],
     "experiments": {
       "baseUrl": "/Golf"

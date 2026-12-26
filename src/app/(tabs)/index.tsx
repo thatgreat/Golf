@@ -8,6 +8,7 @@ import { NewsCard } from '../../components/NewsCard';
 import { TournamentCard } from '../../components/TournamentCard';
 import { lessons, niceTitle } from '../../content';
 import { byDate, domesticFirst, timeAgo, tournamentStatus, type Region } from '../../content/live';
+import { alertsSupported } from '../../lib/alerts';
 import { useLive } from '../../lib/live';
 import { useProgress } from '../../lib/progress';
 import { colors, radius } from '../../lib/theme';
@@ -49,6 +50,11 @@ export default function Home() {
           <Text style={st.heading}>Tin golf hôm nay</Text>
           <Text style={st.updated}>{failed ? 'Chưa kết nối được, đang xem bản đã lưu' : `Cập nhật ${timeAgo(news.generatedAt).toLowerCase()}`}</Text>
         </View>
+        {alertsSupported && (
+          <Pressable onPress={() => router.push('/alerts')} style={st.refresh} accessibilityRole="button" accessibilityLabel="Cài đặt thông báo">
+            <Ionicons name="notifications-outline" size={22} color="#fff" />
+          </Pressable>
+        )}
         <Pressable onPress={refresh} disabled={loading} style={st.refresh} accessibilityRole="button" accessibilityLabel="Tải tin mới">
           {loading ? <ActivityIndicator color="#fff" /> : <Ionicons name="refresh" size={22} color="#fff" />}
         </Pressable>

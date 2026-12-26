@@ -1,12 +1,9 @@
 [
   { "name": "VnExpress", "url": "https://vnexpress.net/rss/the-thao.rss", "lang": "vi", "golfOnly": false },
-  { "name": "Vietnam Golf Magazine", "url": "https://vietnamgolfmagazine.net/feed/", "lang": "vi", "golfOnly": true },
-  { "name": "GolfNews.vn", "url": "https://www.golfnews.vn/feed/", "lang": "vi", "golfOnly": true },
   { "name": "Tuổi Trẻ", "url": "https://tuoitre.vn/rss/the-thao.rss", "lang": "vi", "golfOnly": false },
   { "name": "Thanh Niên", "url": "https://thanhnien.vn/rss/the-thao.rss", "lang": "vi", "golfOnly": false },
   { "name": "Dân trí", "url": "https://dantri.com.vn/rss/the-thao.rss", "lang": "vi", "golfOnly": false },
   { "name": "VietNamNet", "url": "https://vietnamnet.vn/the-thao.rss", "lang": "vi", "golfOnly": false },
-  { "name": "Lao Động", "url": "https://laodong.vn/rss/the-thao.rss", "lang": "vi", "golfOnly": false },
   { "name": "ESPN", "url": "https://www.espn.com/espn/rss/golf/news", "lang": "en", "golfOnly": true },
   { "name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/golf/rss.xml", "lang": "en", "golfOnly": true, "urlContains": "/sport/golf/" },
   { "name": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/golf/", "lang": "en", "golfOnly": true }
