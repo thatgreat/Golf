@@ -7,7 +7,7 @@ import { Chips } from '../../components/Chips';
 import { NewsCard } from '../../components/NewsCard';
 import { TournamentCard } from '../../components/TournamentCard';
 import { lessons, niceTitle } from '../../content';
-import { byDate, timeAgo, tournamentStatus, type Region } from '../../content/live';
+import { byDate, domesticFirst, timeAgo, tournamentStatus, type Region } from '../../content/live';
 import { useLive } from '../../lib/live';
 import { useProgress } from '../../lib/progress';
 import { colors, radius } from '../../lib/theme';
@@ -28,7 +28,7 @@ export default function Home() {
   const [region, setRegion] = useState<'all' | Region>('all');
   const [pulling, setPulling] = useState(false);
 
-  const items = useMemo(() => news.items.filter((i) => region === 'all' || i.region === region), [news, region]);
+  const items = useMemo(() => (region === 'all' ? domesticFirst(news.items) : news.items.filter((i) => i.region === region)), [news, region]);
   const upcoming = useMemo(
     () => tournaments.tournaments.filter((t) => t.region === 'vn' && tournamentStatus(t) !== 'past').sort(byDate).slice(0, 6),
     [tournaments],
