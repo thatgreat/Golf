@@ -37,6 +37,11 @@ test('Atom, giờ tương lai và link không an toàn', () => {
   assert.equal(out[0].publishedAt, new Date(now).toISOString());
 });
 
+test('urlContains bỏ link ngoài chuyên mục', () => {
+  const xml = rss('<item><title>A</title><link>https://bbc.co.uk/sport/golf/1</link></item><item><title>B</title><link>https://bbc.co.uk/iplayer/2</link></item>');
+  assert.deepEqual(parseFeed(xml, { name: 'BBC', lang: 'en', golfOnly: true, urlContains: '/sport/golf/' }, now).map((i) => i.title), ['A']);
+});
+
 test('Gộp tin: bỏ trùng, bỏ tin cũ, mới nhất lên đầu, giới hạn theo khu vực', () => {
   const n = (id, publishedAt, region = 'vn') => ({ id, url: id, title: id, region, publishedAt });
   const out = mergeNews(

@@ -57,7 +57,7 @@ Script dựa trên kiểu đoạn văn của file Word (Kicker "BUỔI NN / … 
 
 ## 6. Tin tức và lịch giải
 - GitHub Actions chạy mỗi giờ: `scripts/news/build.mjs` đọc các RSS trong `scripts/news/sources.json`, lọc tin golf, tạo `news.json` rồi phát hành cùng bản web. App tải file này, không cần máy chủ và không cần nộp lại kho.
-- **Thêm hoặc bỏ báo**: sửa `scripts/news/sources.json`. `golfOnly: false` nghĩa là RSS thể thao chung, script tự lọc tin golf.
+- **Thêm hoặc bỏ báo**: sửa `scripts/news/sources.json`. `golfOnly: false` nghĩa là RSS thể thao chung, script tự lọc tin golf. Không dùng RSS của Google News: điều khoản của họ chỉ cho dùng cá nhân, phi thương mại.
 - **Sửa lịch giải**: sửa `src/content/live/tournaments.json`. Có ngày chính thức thì dùng `start` và `end` (2027-11-04), chưa có thì dùng `month` (2027-03). Nhớ đổi `updatedAt`, vì app chỉ nhận bản có ngày bằng hoặc mới hơn.
 - Xem nguồn nào lỗi: tab Actions trên GitHub, bước "Collect golf news".
 - GitHub tự tắt lịch chạy nếu kho mã công khai không có hoạt động trong 60 ngày; khi đó vào tab Actions bật lại.

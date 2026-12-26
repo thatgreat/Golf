@@ -45,7 +45,7 @@ export function parseFeed(xml, source, now = Date.now()) {
     const linkTags = e.match(/<link\s[^>]*>/gi) ?? [];
     const atom = linkTags.find((t) => /rel=["']alternate["']/i.test(t)) ?? linkTags[0];
     const url = https(raw(e, 'link') || (atom ? attr(atom, 'href') : ''));
-    if (!title || !url) continue;
+    if (!title || !url || (source.urlContains && !url.includes(source.urlContains))) continue;
 
     const html = raw(e, 'description') || raw(e, 'summary');
     const text = plain(html);
