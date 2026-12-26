@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { referencePages } from '../../content';
-import { colors, radius } from '../../lib/theme';
+import { referencePages } from '../content';
+import { colors, radius } from '../lib/theme';
 
 export default function Reference() {
   return (

@@ -31,6 +31,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "build:web": "expo export --platform web --output-dir dist",
+    "build:news": "node scripts/news/build.mjs",
+    "test:news": "node --test scripts/news/parse.test.mjs",
     "lint": "expo lint"
   },
   "private": true

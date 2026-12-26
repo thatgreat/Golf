@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Chips } from '../../components/Chips';
 import { VideoCard } from '../../components/VideoCard';
 import { lessons, niceTitle, videos } from '../../content';
 import { useProgress } from '../../lib/progress';
@@ -48,13 +49,7 @@ export default function Videos() {
             {videos.length} video thị phạm theo từng bài, đã xem {seenCount}. Video chủ yếu tiếng Anh; có thể bật phụ đề nếu trang hỗ trợ.
           </Text>
           <TextInput style={st.search} value={q} onChangeText={setQ} placeholder="Tìm: grip, bunker, driver…" placeholderTextColor={colors.muted} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 10 }}>
-            {GROUPS.map((g) => (
-              <Pressable key={g.key} onPress={() => setGroup(g.key)} style={[st.chip, group === g.key && st.chipOn]}>
-                <Text style={[st.chipText, group === g.key && { color: '#fff' }]}>{g.label}</Text>
-              </Pressable>
-            ))}
-          </ScrollView>
+          <Chips options={GROUPS} value={group} onChange={setGroup} />
         </View>
       }
       renderSectionHeader={({ section }) => <Text style={st.section}>{section.title}</Text>}
@@ -67,8 +62,5 @@ export default function Videos() {
 const st = StyleSheet.create({
   lead: { color: colors.muted, fontSize: 14, lineHeight: 20 },
   search: { marginTop: 10, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, fontSize: 15, color: colors.ink },
-  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: colors.greenSoft },
-  chipOn: { backgroundColor: colors.green },
-  chipText: { color: colors.green, fontWeight: '600' },
   section: { fontSize: 13, fontWeight: '800', color: colors.green, marginTop: 14, marginBottom: 8 },
 });

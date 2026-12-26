@@ -21,14 +21,15 @@ export default function TabsLayout() {
         headerTitleStyle: { fontWeight: '700' },
         tabBarActiveTintColor: colors.green,
         tabBarInactiveTintColor: colors.muted,
+        tabBarLabelStyle: { fontSize: 11, lineHeight: 16 },
         sceneStyle: { backgroundColor: colors.sand },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Học tập', headerShown: false, tabBarIcon: icon('golf') }} />
+      <Tabs.Screen name="index" options={{ title: 'Trang chủ', headerShown: false, tabBarIcon: icon('newspaper') }} />
+      <Tabs.Screen name="learn" options={{ title: 'Học tập', headerShown: false, tabBarIcon: icon('golf') }} />
       <Tabs.Screen name="videos" options={{ title: 'Video', headerTitle: 'Thư viện video', tabBarIcon: icon('play-circle') }} />
       <Tabs.Screen name="practice" options={{ title: 'Luyện tập', headerTitle: 'Luyện tập và KPI', tabBarIcon: icon('barbell') }} />
       <Tabs.Screen name="progress" options={{ title: 'Tiến độ', tabBarIcon: icon('stats-chart') }} />
-      <Tabs.Screen name="reference" options={{ title: 'Tra cứu', tabBarIcon: icon('book') }} />
     </Tabs>
   );
 }

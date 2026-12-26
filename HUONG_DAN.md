@@ -2,12 +2,13 @@
 
 App viết bằng Expo (React Native), một mã nguồn chạy cả Android và iOS. Toàn bộ nội dung 12 buổi, 37 hình và 5 phụ lục lấy từ file `Giao_trinh_Golf_Louis_12_buoi_V4.docx` và nằm sẵn trong app, nên học viên đọc được cả khi không có mạng.
 
-## Tính năng (5 menu)
+## Tính năng
+- **Trang chủ**: tin golf trong nước và quốc tế, giải golf sắp tới tại Việt Nam, nút học tiếp. Bấm vào tin sẽ mở bài gốc của báo.
 - **Học tập**: 12 buổi chia 3 giai đoạn. Mỗi buổi có 4 bài đọc, video thị phạm ngay dưới mỗi bài, 1 trang thực hành và 1 bài kiểm tra 4 câu (đạt từ 3/4). Bấm vào hình để mở toàn màn hình và phóng 1x/2x/3x.
 - **Video**: thư viện 74 video thị phạm của V4, lọc theo nhóm (nền tảng, gậy sắt, hybrid & wood, driver, short game, putting, luật) và tìm theo từ khóa; đánh dấu video đã xem.
 - **Luyện tập**: KPI từng buổi, checklist tự luyện tích được, ghi kết quả mỗi lần kiểm tra KPI (Đạt / Chưa đạt kèm ghi chú) và xem lịch sử.
 - **Tiến độ**: phần trăm bài đã học, số bài kiểm tra đạt, số KPI đạt, số video đã xem; ghi chú "Kết quả / Lỗi cần ôn" từng buổi.
-- **Tra cứu**: lộ trình, bảng setup theo nhóm gậy, đánh giá cuối khóa, nhật ký, từ điển Anh–Việt, nguồn tham khảo.
+- **Tra cứu** (trong Học tập): lộ trình, bảng setup theo nhóm gậy, đánh giá cuối khóa, nhật ký, từ điển Anh–Việt, nguồn tham khảo.
 
 Toàn bộ dữ liệu học viên lưu trên máy của họ, chưa có tài khoản hay máy chủ. Quản lý lớp, giao bài và nhận xét video swing thuộc giai đoạn 2.
 
@@ -54,8 +55,16 @@ python3 scripts/post_process.py /tmp/content.json assets/lessons src/content/con
 ```
 Script dựa trên kiểu đoạn văn của file Word (Kicker "BUỔI NN / … • BÀI ĐỌC n/4", Heading 1, Heading 2, Caption), nên giữ nguyên các kiểu này khi sửa giáo trình. Sửa chữ nhỏ có thể đẩy lên máy học viên ngay bằng `eas update`, không cần nộp lại kho.
 
+## 6. Tin tức và lịch giải
+- GitHub Actions chạy mỗi giờ: `scripts/news/build.mjs` đọc các RSS trong `scripts/news/sources.json`, lọc tin golf, tạo `news.json` rồi phát hành cùng bản web. App tải file này, không cần máy chủ và không cần nộp lại kho.
+- **Thêm hoặc bỏ báo**: sửa `scripts/news/sources.json`. `golfOnly: false` nghĩa là RSS thể thao chung, script tự lọc tin golf.
+- **Sửa lịch giải**: sửa `src/content/live/tournaments.json`. Có ngày chính thức thì dùng `start` và `end` (2027-11-04), chưa có thì dùng `month` (2027-03). Nhớ đổi `updatedAt`, vì app chỉ nhận bản có ngày bằng hoặc mới hơn.
+- Xem nguồn nào lỗi: tab Actions trên GitHub, bước "Collect golf news".
+- GitHub tự tắt lịch chạy nếu kho mã công khai không có hoạt động trong 60 ngày; khi đó vào tab Actions bật lại.
+- Chạy thử trên máy: `npm run build:news`, kiểm tra bộ đọc RSS: `npm run test:news`.
+
 ## Cấu trúc mã
-- `src/app/` các màn hình (Expo Router): `(tabs)/index` trang Học, `(tabs)/reference` Tra cứu, `(tabs)/progress` Tiến độ, `lesson/[id]` đọc bài, `ref/[key]` trang phụ lục.
+- `src/app/` các màn hình (Expo Router): `(tabs)/index` Trang chủ, `(tabs)/learn` Học tập, `tournaments` lịch giải, `reference` Tra cứu, `(tabs)/progress` Tiến độ, `lesson/[id]` đọc bài, `ref/[key]` trang phụ lục.
 - `src/components/PageView.tsx` hiển thị đoạn văn, hình, bảng, khung ghi chú.
 - `src/lib/progress.tsx` lưu tiến độ và ghi chú (AsyncStorage).
 - `src/content/` nội dung giáo trình đã chuyển sang JSON.

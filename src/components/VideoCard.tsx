@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { videoSource } from '../content';
-import { openVideo } from '../lib/openVideo';
+import { openLink } from '../lib/openLink';
 import { useProgress } from '../lib/progress';
 import { colors } from '../lib/theme';
 
@@ -13,7 +13,7 @@ export function VideoCard({ title, note, url, meta }: { title: string; note?: st
       accessibilityRole="link"
       onPress={() => {
         markWatched(url);
-        openVideo(url);
+        openLink(url);
       }}
       style={({ pressed }) => [st.card, pressed && { opacity: 0.85 }]}
     >
